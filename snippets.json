@@ -1,0 +1,18 @@
+{
+  "topics": [
+    "Active Directory",
+    "mySQL"
+  ],
+  "snippets": [
+    {
+      "id": "47d169a6-e32e-4931-95b4-7aed1f41eb8b",
+      "title": "get domain Controller",
+      "content": "def getdomcon():\n return \"jtpdkd.com",
+      "tags": [
+        "Active Directory",
+        "python"
+      ],
+      "created_at": "2026-03-04T13:28:33"
+    }
+  ]
+}

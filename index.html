@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnippetDiary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <button id="sidebar-toggle-btn" title="Toggle sidebar">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="sidebar-inner">
+      <div class="sidebar-brand">
+        <i class="fa-solid fa-book-open-cover"></i>
+        <span>SnippetDiary</span>
+      </div>
+
+      <button id="new-topic-btn">
+        <i class="fa-solid fa-plus"></i>
+        NEW TOPIC
+      </button>
+
+      <ul id="topic-list"></ul>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <div id="topbar">
+      <div id="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Search snippets…" autocomplete="off" />
+      </div>
+      <button id="new-snippet-btn" disabled>
+        <i class="fa-solid fa-plus"></i>
+        New Snippet
+      </button>
+    </div>
+
+    <div id="snippets-header">
+      <span id="active-topic-name">Select a topic</span>
+      <span id="snippet-count"></span>
+    </div>
+
+    <div id="snippets-container"></div>
+
+    <div id="empty-state">
+      <i class="fa-solid fa-scroll"></i>
+      <p>No snippets yet.</p>
+      <span>Click "New Snippet" to add your first one.</span>
+    </div>
+  </main>
+
+  <!-- Snippet Create/Edit Modal -->
+  <div id="snippet-modal" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">New Snippet</h2>
+        <button class="modal-close-btn" data-modal="snippet-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="snippet-title-input">Title</label>
+          <div class="input-wrapper">
+            <input type="text" id="snippet-title-input" maxlength="50" placeholder="Short descriptive title…" autocomplete="off" />
+            <span id="title-char-count">0/50</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Tags</label>
+          <div id="tags-input-area">
+            <div id="tags-display"></div>
+            <input type="text" id="tag-input" placeholder="Add tag + Enter…" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="snippet-content-input">Content</label>
+          <textarea id="snippet-content-input" placeholder="Paste your code or notes here…" rows="12" spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary modal-close-btn" data-modal="snippet-modal">Cancel</button>
+        <button id="save-snippet-btn" class="btn-primary">
+          <i class="fa-solid fa-floppy-disk"></i>
+          Save Snippet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Snippet Modal -->
+  <div id="view-modal" class="modal-overlay" hidden>
+    <div class="modal-box modal-box--wide">
+      <div class="modal-header">
+        <h2 id="view-modal-title"></h2>
+        <button class="modal-close-btn" data-modal="view-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="view-modal-tags"></div>
+        <div class="code-block-wrapper">
+          <button id="copy-btn" title="Copy to clipboard">
+            <i class="fa-regular fa-copy"></i>
+            Copy
+          </button>
+          <pre><code id="view-modal-content"></code></pre>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary modal-close-btn" data-modal="view-modal">Close</button>
+        <button id="edit-from-view-btn" class="btn-primary">
+          <i class="fa-solid fa-pen"></i>
+          Edit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
